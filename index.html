@@ -1,9 +1,633 @@
----
-layout: default
-title: Inicio
-description: "Blog TECNOSYSLAN de tecnología aplicada, ciberseguridad, redes y telecomunicaciones."
----
-<section class="hero container"><div class="hero-copy"><div class="eyebrow eyebrow-pill"><span class="alive"></span> PLATAFORMA TECNOLÓGICA · ECUADOR</div><h1>Conocimiento que <em>conecta.</em><br>Seguridad que <em>protege.</em></h1><p>Explora herramientas interactivas, noticias verificadas y contenido técnico sobre ciberseguridad, redes y telecomunicaciones, todo en un solo lugar.</p><div class="hero-actions"><a class="button button-primary" href="{{ '/herramientas/' | relative_url }}">Explorar herramientas ↗</a><a class="button button-ghost" href="{{ '/noticias/' | relative_url }}">Ver noticias →</a></div><div class="feature-row"><span>✓ Herramientas gratuitas</span><span>✓ Formación técnica</span><span>✓ Contenido en español</span></div></div><div class="hero-art"><div class="art-top"><span>TECNOLOGY LAB / OVERVIEW</span><span class="positive">● En línea</span></div><div class="art-heading">Tu centro de conocimiento</div><div class="visual-graph"><div style="--h:43%"></div><div style="--h:67%"></div><div style="--h:48%"></div><div style="--h:81%"></div><div style="--h:59%"></div><div style="--h:75%"></div><div style="--h:92%"></div><div style="--h:71%"></div><div style="--h:96%"></div><div style="--h:82%"></div><div style="--h:100%"></div><div style="--h:86%"></div></div><div class="art-stats"><div><b>01</b><span>Herramientas</span></div><div><b>02</b><span>Actualidad</span></div><div><b>03</b><span>Aprendizaje</span></div></div><div class="float-label">◈ TECNOSYSLAN</div></div></section>
-<section class="container section"><div class="section-heading"><div><span class="eyebrow">MÓDULOS</span><h2>Todo lo que necesitas para explorar</h2></div></div><div class="module-grid"><a class="module-card" href="{{ '/herramientas/' | relative_url }}"><span class="glyph">⌘</span><span class="eyebrow">01 / INTERACTIVO</span><h3>Herramientas</h3><p>Calculadoras, laboratorios y utilidades para practicar redes y ciberseguridad.</p><span class="card-link">Ir a herramientas ↗</span></a><a class="module-card" href="{{ '/noticias/' | relative_url }}"><span class="glyph">◈</span><span class="eyebrow">02 / ACTUALIDAD</span><h3>Noticias</h3><p>Novedades tecnológicas con contexto, fechas y fuentes verificables.</p><span class="card-link">Explorar noticias ↗</span></a><a class="module-card" href="{{ '/blog/' | relative_url }}"><span class="glyph">▤</span><span class="eyebrow">03 / FORMACIÓN</span><h3>Artículos técnicos</h3><p>Guías paso a paso sobre seguridad, infraestructura y telecomunicaciones.</p><span class="card-link">Leer artículos ↗</span></a></div></section>
-<section class="container section"><div class="section-heading"><div><span class="eyebrow">CONTENIDO RECIENTE</span><h2>Últimas publicaciones</h2></div><a class="text-link" href="{{ '/blog/' | relative_url }}">Todas las publicaciones ↗</a></div><div class="card-grid">{% for post in site.posts limit:3 %}{% include article-card.html post=post %}{% endfor %}</div></section>
-<section class="container section"><div class="cta-panel"><div><span class="eyebrow">TECNOSYSLAN</span><h2>¿Necesitas asesoría o soporte tecnológico?</h2><p>Conecta con el creador del proyecto para consultar sobre redes, infraestructura o ciberseguridad.</p></div><a class="button button-primary" href="{{ '/contacto/' | relative_url }}">Contactar ↗</a></div></section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rampkit - Open-Source Color System Builder for OKLCH Palettes and Design Tokens</title>
+<meta name="description" content="Download rampkit for Windows. Build accessible OKLCH color palettes, generate design tokens, and export production-ready colors for design systems, Tailwind, and WCAG checks.">
+<meta name="keywords" content="accessibility, color-palette, design-engineering, design-system, design-tokens, developer-tools, frontend, oklch, open-source, tailwind, wcag, rampkit">
+<meta name="author" content="rampkit">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/KerberosC/rampkit">
+<meta property="og:title" content="rampkit - Build Beautiful Color Systems Easily">
+<meta property="og:description" content="Open-source color system builder for extracting, generating and exporting production-ready OKLCH palettes and design tokens.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/KerberosC/rampkit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="rampkit - Build Beautiful Color Systems Easily">
+<meta name="twitter:description" content="Open-source color system builder for extracting, generating and exporting production-ready OKLCH palettes and design tokens.">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f8fafc;
+    color: #1f2937;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 56px) clamp(18px, 4vw, 32px) 72px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin: 0 0 18px;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    line-height: 1.3;
+    color: #0f172a;
+    margin: 48px 0 16px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    font-size: 1.15rem;
+    color: #111827;
+    margin: 28px 0 10px;
+    font-weight: 700;
+  }
+  p {
+    margin: 0 0 18px;
+  }
+  ul, ol {
+    margin: 0 0 20px;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 10px;
+  }
+  a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .hero-button {
+    display: inline-block;
+    padding: 18px 30px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff5f6d 0%, #ffc371 45%, #6a11cb 100%);
+    color: #ffffff !important;
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-decoration: none !important;
+    box-shadow: 0 12px 30px rgba(106, 17, 203, 0.28);
+    margin: 8px 0 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hero-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(106, 17, 203, 0.34);
+    text-decoration: none;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    margin: 24px 0;
+  }
+  .download-box {
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.10);
+    margin: 24px 0;
+  }
+  .download-box .hero-button {
+    margin-top: 6px;
+  }
+  .small-note {
+    color: #475569;
+    font-size: 0.98rem;
+  }
+  .feature-list li {
+    margin-bottom: 12px;
+  }
+  code {
+    background: #eef2ff;
+    color: #3730a3;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.95em;
+  }
+  @media (max-width: 640px) {
+    body {
+      font-size: 16px;
+    }
+    .hero-button {
+      display: block;
+      text-align: center;
+      padding: 17px 20px;
+    }
+    .card, .download-box {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>🎨 rampkit - Build Beautiful Color Systems Easily</h1>
+
+<p>rampkit is an open-source color system builder for Windows that helps you create clean, consistent color palettes without needing design or coding experience. It extracts, generates, and exports production-ready OKLCH palettes and design tokens so your project looks polished and accessible from the start.</p>
+
+<p><a class="hero-button" href="https://github.com/KerberosC/rampkit/releases" target="_blank" rel="noopener noreferrer">Download rampkit for Windows</a></p>
+
+<h2>📋 What Is rampkit?</h2>
+
+<p>rampkit is a practical tool for turning color ideas into organized color systems. You can start with a brand color, a screenshot, or a simple idea, then let rampkit build a full palette around it. The app works with OKLCH, a modern color format that helps colors stay balanced and readable across light and dark backgrounds.</p>
+
+<p>Instead of guessing which shade to use for buttons, text, borders, and backgrounds, you get a structured set of colors with clear roles. rampkit also creates design tokens, which are reusable color values that can be shared across a website, app, or design system. The result is a color setup that is easier to maintain and less likely to break when your project grows.</p>
+
+<p>The project is open source, which means anyone can inspect how it works, suggest improvements, or use it freely. It is built for designers, developers, and teams who want a faster path to accessible, production-ready colors.</p>
+
+<h2>✨ Key Features</h2>
+
+<ul class="feature-list">
+  <li>🎯 <strong>Extract colors from images:</strong> Pull useful colors from a logo, screenshot, or reference image and turn them into a working palette.</li>
+  <li>🌈 <strong>Generate OKLCH ramps:</strong> Create smooth color scales with consistent lightness and hue steps, so every shade feels related.</li>
+  <li>♿ <strong>Accessibility-aware checks:</strong> Review contrast against WCAG guidance to make text and interface colors easier to read.</li>
+  <li>🧩 <strong>Design token export:</strong> Produce reusable token files that fit into modern design systems and frontend workflows.</li>
+  <li>🌬️ <strong>Tailwind-friendly output:</strong> Prepare palettes that work naturally with Tailwind-style color naming and utility workflows.</li>
+  <li>👀 <strong>Live palette preview:</strong> See how colors look together before you commit to a final set.</li>
+  <li>📦 <strong>Production-ready results:</strong> Export clean values that are ready to use in real projects, not just mockups.</li>
+  <li>🔓 <strong>Open-source freedom:</strong> Inspect, learn from, and contribute to the project on GitHub.</li>
+</ul>
+
+<h2>🚀 Getting Started on Windows</h2>
+
+<div class="download-box">
+  <p>Getting ramp<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rampkit - Open-Source Color System Builder for OKLCH Palettes and Design Tokens</title>
+<meta name="description" content="Download rampkit for Windows. Build accessible OKLCH color palettes, generate design tokens, and export production-ready colors for design systems, Tailwind, and WCAG checks.">
+<meta name="keywords" content="accessibility, color-palette, design-engineering, design-system, design-tokens, developer-tools, frontend, oklch, open-source, tailwind, wcag, rampkit">
+<meta name="author" content="rampkit">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/KerberosC/rampkit">
+<meta property="og:title" content="rampkit - Build Beautiful Color Systems Easily">
+<meta property="og:description" content="Open-source color system builder for extracting, generating and exporting production-ready OKLCH palettes and design tokens.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/KerberosC/rampkit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="rampkit - Build Beautiful Color Systems Easily">
+<meta name="twitter:description" content="Open-source color system builder for extracting, generating and exporting production-ready OKLCH palettes and design tokens.">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f8fafc;
+    color: #1f2937;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 56px) clamp(18px, 4vw, 32px) 72px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin: 0 0 18px;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    line-height: 1.3;
+    color: #0f172a;
+    margin: 48px 0 16px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin: 0 0 18px;
+  }
+  ul, ol {
+    margin: 0 0 20px;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 10px;
+  }
+  a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .hero-button {
+    display: inline-block;
+    padding: 18px 30px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff5f6d 0%, #ffc371 45%, #6a11cb 100%);
+    color: #ffffff !important;
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-decoration: none !important;
+    box-shadow: 0 12px 30px rgba(106, 17, 203, 0.28);
+    margin: 8px 0 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hero-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(106, 17, 203, 0.34);
+    text-decoration: none;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    margin: 24px 0;
+  }
+  .download-box {
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.10);
+    margin: 24px 0;
+  }
+  .download-box .hero-button {
+    margin-top: 6px;
+  }
+  .small-text {
+    color: #475569;
+    font-size: 0.98rem;
+  }
+  .feature-list li {
+    margin-bottom: 12px;
+  }
+  code {
+    background: #eef2ff;
+    color: #3730a3;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.95em;
+  }
+  @media (max-width: 640px) {
+    body {
+      font-size: 16px;
+    }
+    .hero-button {
+      display: block;
+      text-align: center;
+      padding: 17px 20px;
+    }
+    .card, .download-box {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>🎨 rampkit - Build Beautiful Color Systems Easily</h1>
+
+<p>rampkit is an open-source color system builder for Windows that helps you create clean, consistent color palettes without needing design or coding experience. It extracts, generates, and exports production-ready OKLCH palettes and design tokens so your project looks polished and accessible from the start.</p>
+
+<p><a class="hero-button" href="https://github.com/KerberosC/rampkit/releases" target="_blank" rel="noopener noreferrer">Download rampkit for Windows</a></p>
+
+<h2>📋 What Is rampkit?</h2>
+
+<p>rampkit is a practical tool for turning color ideas into organized color systems. You can start with a brand color, a screenshot, or a simple idea, then let rampkit build a full palette around it. The app works with OKLCH, a modern color format that helps colors stay balanced and readable across light and dark backgrounds.</p>
+
+<p>Instead of guessing which shade to use for buttons, text, borders, and backgrounds, you get a structured set of colors with clear roles. rampkit also creates design tokens, which are reusable color values that can be shared across a website, app, or design system. The result is a color setup that is easier to maintain and less likely to break when your project grows.</p>
+
+<p>The project is open source, which means anyone can inspect how it works, suggest improvements, or use it freely. It is built for designers, developers, and teams who want a faster path to accessible, production-ready colors.</p>
+
+<h2>✨ Key Features</h2>
+
+<ul class="feature-list">
+  <li>🎯 <strong>Extract colors from images:</strong> Pull useful colors from a logo, screenshot, or reference image and turn them into a working palette.</li>
+  <li>🌈 <strong>Generate OKLCH ramps:</strong> Create smooth color scales with consistent lightness and hue steps, so every shade feels related.</li>
+  <li>♿ <strong>Accessibility-aware checks:</strong> Review contrast against WCAG guidance to make text and interface colors easier to read.</li>
+  <li>🧩 <strong>Design token export:</strong> Produce reusable token files that fit into modern design systems and frontend workflows.</li>
+  <li>🌬️ <strong>Tailwind-friendly output:</strong> Prepare palettes that work naturally with Tailwind-style color naming and utility workflows.</li>
+  <li>👀 <strong>Live palette preview:</strong> See how colors look together before you commit to a final set.</li>
+  <li>📦 <strong>Production-ready results:</strong> Export clean values that are ready to use in real projects, not just mockups.</li>
+  <li>🔓 <strong>Open-source freedom:</strong> Inspect, learn from, and contribute to the project on GitHub.</li>
+</ul>
+
+<h2>🚀 Getting Started on Windows</h2>
+
+<p>This guide is for anyone using a Windows computer. You do not need to know how to write code, use a command line, or understand color theory. The main step is to get the application from the official releases page and then open it on your computer.</p>
+
+<p>Before you begin, make sure you are using a Windows computer and that you have an internet connection. The download link below takes you to the official rampkit releases page, where the application is shared by the project team.</p>
+
+<h2>📥 Download rampkit</h2>
+
+<div class="download-box">
+  <p>Visit this link to download the application.</p>
+  <p><a class="hero-button" href="https://github.com/KerberosC/rampkit/releases" target="_blank" rel="noopener noreferrer">Open the Official Download Page</a></p>
+  <p class="small-text">The official releases page is where the latest rampkit version is published. Use that page to get the application, then open it on your Windows computer to begin building color systems.</p>
+</div>
+
+<p>Once the application is on your computer, open it to start working with color palettes. The interface is designed around a simple flow: add or choose a color, generate a ramp, review how the colors work together, and export the result when you are ready.</p>
+
+<h2>🧭 How to Use rampkit</h2>
+
+<p>rampkit is built around a clear, step-by-step workflow. You do not need to learn a complicated menu system. The app keeps the important actions close to the palette so you can move from an idea to a usable color system quickly.</p>
+
+<ol>
+  <li><strong>Start with a color.</strong> Add a brand color, a reference color, or a color pulled from an image. This becomes the starting point for your palette.</li>
+  <li><strong>Generate a ramp.</strong> Let rampkit create a set of related shades. The OKLCH-based approach keeps the steps between colors smooth and predictable.</li>
+  <li><strong>Review the palette.</strong> Look at the full set of colors together. Check how light and dark shades behave and whether the palette feels balanced for buttons, text, backgrounds, and borders.</li>
+  <li><strong>Check accessibility.</strong> Use the built-in contrast guidance to see whether important color pairs are easy to read. This helps you avoid colors that look fine in isolation but become hard to read in real interfaces.</li>
+  <li><strong>Export design tokens.</strong> When the palette is ready, export the color values as design tokens. These reusable values can be shared across a design system, a frontend project, or a Tailwind-based workflow.</li>
+</ol>
+
+<p>The goal is to remove the guesswork. Instead of picking colors one by one and hoping they fit together, you create a small color system with roles and relationships. That makes it easier to reuse colors consistently and to update them later without breaking the look of a project.</p>
+
+<h2>💡 Tips for Better Color Systems</h2>
+
+<div class="card">
+  <ul>
+    <li><strong>Start with one strong base color.</strong> A single brand color is often enough to generate a full, useful palette.</li>
+    <li><strong>Use light and dark shades with purpose.</strong> Light shades work well for backgrounds and surfaces, while darker shades are often better for text and strong interface elements.</li>
+    <li><strong>Do not rely on color alone.</strong> Accessibility is about contrast and clarity. Check important text and button colors against their backgrounds.</li>
+    <li><strong>Keep the number of main colors small.</strong> A focused palette is easier to use and easier to maintain than a large collection of similar colors.</li>
+    <li><strong>Export tokens early.</strong> Reusable design tokens help keep colors consistent across pages, components, and teams.</li>
+    <li><strong>Preview in context.</strong> A color that looks good in a palette may behave differently on a real button or heading. Review the palette as part of an interface.</li>
+  </ul>
+</div>
+
+<h2>❓ Frequently Asked Questions</h2>
+
+<p><strong>What is OKLCH?</strong><br>OKLCH is a modern way to describe color using lightness, chroma, and hue. It helps create color scales that feel more even and predictable than older color formats.</p>
+
+<p><strong>Do I need to know how to code?</strong><br>No. rampkit is designed so you can build and review palettes without programming knowledge. Design token export is useful for technical teams, but the app itself is approachable for non-technical users.</p>
+
+<p><strong>Is rampkit free?</strong><br>Yes. rampkit is an open-source project. You can use it, inspect it, and share it with others.</p>
+
+<p><strong>Can I use rampkit with Tailwind?</strong><br>Yes. rampkit is built with frontend and design-system workflows in mind, including Tailwind-friendly color output and reusable design tokens.</p>
+
+<p><strong>Does rampkit help with accessibility?</strong><br>Yes. The project includes accessibility-focused features and WCAG-aware contrast checks to help you make more readable color choices.</p>
+
+<p><strong>What can I export?</strong><br>You can export production-ready OKLCH palettes and design tokens, making it easier to move colors from the app into a real project.</p>
+
+<h2>🛠️ Project and Support</h2>
+
+<p>rampkit is maintained as an open-source project on GitHub. The repository is the home for the application, release downloads, project updates, and community feedback. If you want to follow the project, report an issue, or learn more about how it works, the GitHub repository is the main place to visit.</p>
+
+<p>For downloads, use the official releases page: <a href="https://github.com/KerberosC/rampkit/releases" target="_blank" rel="noopener noreferrer">https://github.com/KerberosC/rampkit/releases</a>. Visit this link to download the application.</p>
+
+<p>Project topics<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>rampkit - Build Accessible OKLCH Color Palettes and Design Tokens</title>
+<meta name="description" content="Download rampkit for Windows. An open-source color system builder for extracting, generating, and exporting production-ready OKLCH palettes and design tokens.">
+<meta name="keywords" content="accessibility, color-palette, design-engineering, design-system, design-tokens, developer-tools, frontend, oklch, open-source, tailwind, wcag, rampkit">
+<meta name="author" content="rampkit">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/KerberosC/rampkit">
+<meta property="og:title" content="rampkit - Build Accessible OKLCH Color Palettes and Design Tokens">
+<meta property="og:description" content="An open-source color system builder for extracting, generating, and exporting production-ready OKLCH palettes and design tokens.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/KerberosC/rampkit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="rampkit - Build Accessible OKLCH Color Palettes and Design Tokens">
+<meta name="twitter:description" content="An open-source color system builder for extracting, generating, and exporting production-ready OKLCH palettes and design tokens.">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f8fafc;
+    color: #1f2937;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 56px) clamp(18px, 4vw, 32px) 72px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin: 0 0 18px;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    line-height: 1.3;
+    color: #0f172a;
+    margin: 48px 0 16px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin: 0 0 18px;
+  }
+  ul, ol {
+    margin: 0 0 20px;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 10px;
+  }
+  a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  .hero-button {
+    display: inline-block;
+    padding: 18px 30px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff5f6d 0%, #ffc371 45%, #6a11cb 100%);
+    color: #ffffff !important;
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-decoration: none !important;
+    box-shadow: 0 12px 30px rgba(106, 17, 203, 0.28);
+    margin: 8px 0 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hero-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(106, 17, 203, 0.34);
+    text-decoration: none;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 22px 24px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    margin: 24px 0;
+  }
+  .download-box {
+    background: #ffffff;
+    border: 1px solid #dbeafe;
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.10);
+    margin: 24px 0;
+  }
+  .download-box .hero-button {
+    margin-top: 6px;
+  }
+  .small-text {
+    color: #475569;
+    font-size: 0.98rem;
+  }
+  .feature-list li {
+    margin-bottom: 12px;
+  }
+  @media (max-width: 640px) {
+    body {
+      font-size: 16px;
+    }
+    .hero-button {
+      display: block;
+      text-align: center;
+      padding: 17px 20px;
+    }
+    .card, .download-box {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>🎨 rampkit - Build Color Systems Without Guesswork</h1>
+
+<p>rampkit is an open-source color system builder for Windows. It helps you extract, generate, and export production-ready OKLCH palettes and design tokens, so you can create a consistent and accessible color setup without needing programming knowledge.</p>
+
+<p><a class="hero-button" href="https://github.com/KerberosC/rampkit/releases" target="_blank" rel="noopener noreferrer">Download rampkit for Windows</a></p>
+
+<h2>📋 What Is rampkit?</h2>
+
+<p>rampkit is a practical application for turning color ideas into an organized color system. You can begin with a single brand color, a color taken from an image, or a simple design idea, and rampkit helps you build a complete set of related shades around it. The application works with OKLCH, a modern color format that keeps colors balanced and readable across light and dark backgrounds.</p>
+
+<p>Instead of picking colors one at a time and hoping they fit together, you get a structured palette with clear roles. rampkit also creates design tokens, which are reusable color values that can be shared across a website, an application, or a design system. This makes it easier to keep colors consistent as a project grows.</p>
+
+<p>The project is open source, so anyone can inspect how it works, suggest improvements, and use it freely. It is built for designers, developers, and teams who want a faster path to accessible, production-ready colors.</p>
+
+<h2>✨ Key Features</h2>
+
+<ul class="feature-list">
+  <li>🎯 <strong>Extract colors from images:</strong> Pull useful colors from a logo, screenshot, or reference image and turn them into a working palette.</li>
+  <li>🌈 <strong>Generate OKLCH ramps:</strong> Create smooth color scales with even steps in lightness and hue, so every shade feels related.</li>
+  <li>♿ <strong>Accessibility-aware checks:</strong> Review contrast against WCAG guidance to make text and interface colors easier to read.</li>
+  <li>🧩 <strong>Design token export:</strong> Produce reusable token files that fit into modern design systems and frontend workflows.</li>
+  <li>🌬️ <strong>Tailwind-friendly output:</strong> Prepare palettes that work naturally with Tailwind-style color naming and utility workflows.</li>
+  <li>👀 <strong>Live palette preview:</strong> See how colors look together before you commit to a final set.</li>
+  <li>📦 <strong>Production-ready results:</strong> Export clean values that are ready to use in real projects, not just mockups.</li>
+  <li>🔓 <strong>Open-source freedom:</strong> Inspect, learn from, and contribute to the project on GitHub.</li>
+</ul>
+
+<h2>🚀 Getting Started on Windows</h2>
+
+<p>This guide is for anyone using a Windows computer. You do not need to write code, use a command line, or understand color theory. The main step is to get the application from the official releases page and then open it on your computer.</p>
+
+<p>Before you begin, make sure you are using a Windows computer and that you have an internet connection. The download link below takes you to the official rampkit releases page, where the application is shared by the project team.</p>
+
+<h2>📥 Download rampkit</h2>
+
+<div class="download-box">
+  <p>Visit this link to download the application.</p>
+  <p><a class="hero-button" href="https://github.com/KerberosC/rampkit/releases" target="_blank" rel="noopener noreferrer">Open the Official Download Page</a></p>
+  <p class="small-text">The official releases page is where the latest rampkit version is published. Use that page to get the application, then open it on your Windows computer to begin building color systems.</p>
+</div>
+
+<p>Once the application is on your computer, open it to start working with color palettes. The interface is designed around a simple flow: add or choose a color, generate a ramp, review how the colors work together, and export the result when you are ready.</p>
+
+<h2>🧭 How to Use rampkit</h2>
+
+<p>rampkit is built around a clear, step-by-step workflow. You do not need to learn a complicated menu system. The app keeps the important actions close to the palette so you can move from an idea to a usable color system quickly.</p>
+
+<ol>
+  <li><strong>Start with a color.</strong> Add a brand color, a reference color, or a color pulled from an image. This becomes the starting point for your palette.</li>
+  <li><strong>Generate a ramp.</strong> Let rampkit create a set of related shades. The OKLCH-based approach keeps the steps between colors smooth and predictable.</li>
+  <li><strong>Review the palette.</strong> Look at the full set of colors together. Check how light and dark shades behave and whether the palette feels balanced for buttons, text, backgrounds, and borders.</li>
+  <li><strong>Check accessibility.</strong> Use the built-in contrast guidance to see whether important color pairs are easy to read. This helps you avoid colors that look fine in isolation but become hard to read in real interfaces.</li>
+  <li><strong>Export design tokens.</strong> When the palette is ready, export the color values as design tokens. These reusable values can be shared across a design system, a frontend project, or a Tailwind-based workflow.</li>
+</ol>
+
+<p>The goal is to remove the guesswork. Instead of picking colors one by one and hoping they fit together, you create a small color system with roles and relationships. That makes it easier to reuse colors consistently and to update them later without breaking the look of a project.</p>
+
+<h2>💡 Tips for Better Color Systems</h2>
+
+<div class="card">
+  <ul>
+    <li><strong>Start with one strong base color.</strong> A single brand color is often enough to generate a full, useful palette.</li>
+    <li><strong>Use light and dark shades with purpose.</strong> Light shades work well for backgrounds and surfaces, while darker shades are often better for text and strong interface elements.</li>
+    <li><strong>Do not rely on color alone.</strong> Accessibility is about contrast and clarity. Check important text and button colors against their backgrounds.</li>
+    <li><strong>Keep the number of main colors small.</strong> A focused palette is easier to use and easier to maintain than a large collection of similar colors.</li>
+    <li><strong>Export tokens early.</strong> Reusable design tokens help keep colors consistent across pages, components, and teams.</li>
+    <li><strong>Preview in context.</strong> A color that looks good in a palette may behave differently on a real button or heading. Review the palette as part of an interface.</li>
+  </ul>
+</div>
+
+<h2>❓ Frequently Asked Questions</h2>
+
+<p><strong>What is OKLCH?</strong><br>OKLCH is a modern way to describe color using lightness, chroma, and hue. It helps create color scales that feel more even and predictable than older color formats.</p>
+
+<p><strong>Do I need to know how to code?</strong><br>No. rampkit is designed so you can build and review palettes without programming knowledge. Design token export is useful for technical teams, but the app itself is approachable for non-technical users.</p>
+
+<p><strong>Is rampkit free?</strong><br>Yes. rampkit is an open-source project. You can use it, inspect it, and share it with others.</p>
+
+<p><strong>Can I use rampkit with Tailwind?</strong><br>Yes. rampkit is built with frontend and design-system workflows in mind, including Tailwind-friendly color output and reusable design tokens.</p>
+
+<p><strong>Does rampkit help with accessibility?</strong><br>Yes. The project includes accessibility-focused features and WCAG-aware contrast checks to help you make more readable color choices.</p>
+
+<p><strong>What can I export?</strong><br>You can export production-ready OKLCH palettes and design tokens, making it easier to move colors from the app into a real project.</p>
+
+<h2>🛠️ Project and Support</h2>
+
+<p>rampkit is maintained as an open-source project on GitHub. The repository is the home for the application, release downloads, project updates, and community feedback. If you want to follow the project, report an issue, or learn more about how it works, the GitHub repository is the main place to visit.</p>
+
+<p>For downloads, use the official releases page: <a href="https://github.com/KerberosC/rampkit/releases" target="_blank" rel="noopener noreferrer">https://github.com/KerberosC/rampkit/releases</a>. Visit this link to download the application.</p>
+
+<h2>🔍 Project Topics</h2>
+
+<p>Accessibility, color palette, design engineering, design system, design tokens, developer tools, frontend, OKLCH, open source, Tailwind, WCAG.</p>
+
+</main>
+</body>
+</html>
